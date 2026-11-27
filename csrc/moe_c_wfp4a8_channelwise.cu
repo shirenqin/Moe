@@ -44,4 +44,16 @@ TORCH_LIBRARY_FRAGMENT(moe_wna16, m) {
       "moe_c_moe_gemm_marlin_wfp4a8_channelwise",
       torch::kCUDA,
       &moe_c_moe_gemm_marlin_wfp4a8_channelwise);
+  m.def(
+      "moe_c_wfp4a8_channelwise_decode_fused("
+      "Tensor hidden_states, Tensor w1, Tensor w2, Tensor w1_scale, "
+      "Tensor w2_scale, Tensor topk_weights, Tensor sorted_token_ids, "
+      "Tensor expert_ids, Tensor num_tokens_post_pad, Tensor inter1, "
+      "Tensor q_a1, Tensor a1_scale, Tensor q_inter2, Tensor a2_scale, "
+      "Tensor out_cache3, int top_k, int mode1, int mode2, "
+      "float beta1, float beta2) -> Tensor");
+  m.impl(
+      "moe_c_wfp4a8_channelwise_decode_fused",
+      torch::kCUDA,
+      &moe_c_wfp4a8_channelwise_decode_fused_checked);
 }
